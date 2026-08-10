@@ -2,7 +2,14 @@
 # DRfolio
 
 DRfolio -  Simple Porfolio noIA.
+______
 
+## Techno
+- HTML5 & CSS3
+---
+## Architecture
+
+-
 ---
 ## ce que j'ai appris
 
