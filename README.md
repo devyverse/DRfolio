@@ -4,12 +4,23 @@
 DRfolio -  Simple Porfolio noIA.
 ______
 
+## Objectif : Réaliser un porfolio performante tout en rédigant un documentation technique.
+
 ## Techno
 - HTML5 & CSS3
 ---
+
 ## Architecture
 
--
+DR folio
+   - /assets
+      - img
+      -favicon
+
+   -styles.css
+   -index.html
+   -script.js
+
 ---
 ## ce que j'ai appris
 

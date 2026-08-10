@@ -28,7 +28,7 @@
     box-sizing: border-box ;
     margin: 0 auto;
 }
-
+/*
 body {
       margin: 0;
       padding: 0;
@@ -85,7 +85,7 @@ nav a:hover {
   opacity: 1;
   transform: scale(1.05);
 }
-/*RESPONSIVE nav*/
+
 @media (max-width: 700px) {
   nav ul {
     gap: 10px;
@@ -98,7 +98,6 @@ nav a:hover {
 }
 
 
-/*LOGO DESING*/
 .logo {
       font-weight: 600;
       font-size: 2rem;
@@ -133,7 +132,7 @@ nav a:hover {
 }
 
 
-/* HOME SECTION — LAYOUT OPTIMISÉ */
+
 .hero {
   display: grid;
   grid-template-columns: 1fr 500px;
@@ -143,25 +142,24 @@ nav a:hover {
   margin-bottom: 120px;
 }
 
-/* Colonne gauche */
+
 .hero-left {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-/* Boutons */
 .hero-buttons {
   display: flex;
   gap: 20px;
 }
 
-/* Colonne droite (terminal) */
+
 .hero-right {
   align-self: flex-start;
 }
 
-/* TITRE */
+
 .hero h1 {
   font-size: 2.8rem;
   font-weight: 600;
@@ -169,7 +167,7 @@ nav a:hover {
   letter-spacing: -0.02em;
 }
 
-/* TEXTE */
+
 .hero p {
   max-width: 560px;
   color: var(--muted);
@@ -177,7 +175,7 @@ nav a:hover {
   margin-bottom: 32px;
 }
 
-/* BOUTONS */
+
 .btn-cta {
   display: inline-block;
   padding: 14px 26px;
@@ -188,7 +186,6 @@ nav a:hover {
   font-size: 1rem;
   font-weight: 500;
 }
-
 /* TERMINAL */
 .code {
   border: 2px solid var(--magenta);
@@ -207,19 +204,19 @@ nav a:hover {
   color: var(--foreground);
 }
 
-/* RESPONSIVE  hero*/
+
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
   }
 
   .hero-right {
-    order: -1; /* terminal passe au-dessus */
+    order: -1;
   }
 }
 
     section{
-      /*display: block;*/
+
       min-height: 100vh;
       margin-top: 50px;
     }
@@ -300,6 +297,11 @@ nav a:hover {
         height: auto;
         overflow: hidden;
     }
+    .img-soon{
+      width: 100%;
+        height: auto;
+        overflow: hidden;
+    }
 
     /* CTA FINAL */
     .cta {
@@ -342,7 +344,7 @@ footer{
     padding-top: 20px;
     border-top: 4px solid var(--brightblack);
     font-size: 0.9rem;
-    color: var(--muted);
+    color: var(--background);
     display: flex;
     justify-content: space-between;
     flex-direction: column;
@@ -397,3 +399,6 @@ footer{
 @keyframes blink {
   50% { border-color: transparent; }
 }
+*/
+
+@media (min-width: 480px) { ... }
