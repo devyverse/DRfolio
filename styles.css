@@ -186,7 +186,7 @@ nav a:hover {
   font-size: 1rem;
   font-weight: 500;
 }
-/* TERMINAL */
+
 .code {
   border: 2px solid var(--magenta);
   border-radius: 5px;
@@ -385,5 +385,3 @@ footer{
 @keyframes blink {
   50% { border-color: transparent; }
 }
-
-@media (min-width: 480px) { ... }
