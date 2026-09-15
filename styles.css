@@ -29,19 +29,27 @@
     margin: 0 auto;
 }
 
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
 body {
-      margin: 0;
-      padding: 0;
+      padding-bottom: 10px;
       font-family: var(--font);
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
 }
 
 main.page {
   max-width: 1020px;
   margin: 0 auto;
   padding: 60px 24px 120px;
+  flex-grow: 1; /* Pousse le footer vers le bas */
 }
     header{
       display: flex;
@@ -106,6 +114,24 @@ nav a:hover {
 .logo:hover{
   color:var(--foreground);
 }
+#logo-footer{
+  font-size: 14rem;
+  text-align: center;
+}
+.logo-footer-ss{
+  font-size: 2rem;
+  text-align: center;
+}
+.footer-lk{
+text-align: center;
+padding-top: 2.5rem;
+
+}
+.footer-lk-legale{
+ color: grey;
+}
+
+
 /* ICONS DESIGN */
 .icon {
   width: 24px;
@@ -328,15 +354,24 @@ footer{
     min-height: 100vh;
     margin-top: 80px;
     padding-top: 20px;
-    border-top: 4px solid var(--brightblack);
+    /*border-top: 4px solid var(--brightblack);*/
     font-size: 0.9rem;
-    color: var(--background);
-    display: flex;
-    justify-content: space-between;
-    flex-direction: column;
+    position: relative; /* ou absolute si le parent est positionné */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    /* Ajoutez un padding-bottom au body pour éviter que le contenu ne soit caché */
+      /* Pas besoin de position:absolute ici */
+  background: #222;
+  color: white;
+
 }
 #copyright{
   text-align: center;
+  position: absolute; /* ou absolute si le parent est positionné */
+  bottom: 0;
+  left: 0;
+  width: 100%;
 }
 
 .terminal {
