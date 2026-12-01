@@ -5,7 +5,7 @@
   --border: #e3e3e3;
   --soft: #f8f8f8;
   --radius: 14px;
-  --font: sans-serif;
+  --font: Comfortaa , sans-serif;
   --bg: #def5;
 
 /*Tokyo night Theme*/
@@ -27,6 +27,7 @@
 *{
     box-sizing: border-box ;
     margin: 0 auto;
+	font-family: var(--font);
 }
 
 html, body {
@@ -420,3 +421,153 @@ footer{
 @keyframes blink {
   50% { border-color: transparent; }
 }
+
+
+/* ===========================
+   📌 1200px — grands écrans
+   =========================== */
+@media (max-width: 1200px) {
+  main.page {
+    padding: 40px 20px;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+}
+
+
+/* ===========================
+   📌 900px — Hero passe en colonne
+   =========================== */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .hero-right {
+    order: -1;
+    margin-bottom: 20px;
+  }
+
+  .code,
+  .code-mainc {
+    width: 100%;
+    height: auto;
+    min-height: 260px;
+  }
+}
+
+
+/* ===========================
+   📌 750px — Navbar compacte
+   =========================== */
+@media (max-width: 750px) {
+  header.navbar {
+    padding: 10px 20px;
+  }
+
+  nav ul {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 0.85rem;
+    padding: 6px 8px;
+  }
+
+  .icon-nav {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+
+/* ===========================
+   📌 650px — Cards plus petites
+   =========================== */
+@media (max-width: 650px) {
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .card h3 {
+    font-size: 1.1rem;
+  }
+}
+
+
+/* ===========================
+   📌 550px — Mobile
+   =========================== */
+@media (max-width: 550px) {
+  .logo {
+    font-size: 1.6rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn-cta {
+    width: 100%;
+    text-align: center;
+  }
+
+  main.page {
+    padding: 40px 16px;
+  }
+
+  .icons-ctn {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+
+/* ===========================
+   📌 450px — très petits écrans
+   =========================== */
+@media (max-width: 450px) {
+  nav ul {
+    gap: 6px;
+  }
+
+  nav a {
+    font-size: 0.75rem;
+    padding: 4px 6px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .img-soon {
+    border-radius: 10px;
+  }
+
+  footer {
+    padding: 20px 10px;
+  }
+
+  #logo-footer {
+    font-size: 8rem;
+  }
+}
+

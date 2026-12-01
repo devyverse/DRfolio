@@ -1,0 +1,593 @@
+/* ============================================================
+   DEVREAL 2026
+   COMPOSANTS
+   ============================================================ */
+
+:root {
+  --color-success: #547a62;
+  --color-success-light: #e8f2eb;
+  --color-error: #a64e4e;
+  --color-error-light: #f8e8e8;
+  --color-warning: #9a733b;
+  --color-warning-light: #f8f0df;
+}
+
+/* ============================================================
+   BADGES & SEPARATEURS
+   ============================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge-secondary {
+  background: var(--secondary-light);
+  color: var(--text);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border-light);
+  margin: 32px 0;
+}
+
+/* ============================================================
+   NOTIFICATIONS
+   ============================================================ */
+#notification-container {
+  margin-top: 20px;
+}
+
+.notification {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  animation: notification-in 220ms ease both;
+}
+
+.notification-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 15px;
+}
+
+.notification-icon {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.notification-message {
+  flex: 1;
+  font-size: 0.92rem;
+}
+
+.notification-close {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.notification-success {
+  background: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.notification-success .notification-icon {
+  background: rgba(84, 122, 98, 0.15);
+}
+
+.notification-error {
+  background: var(--color-error-light);
+  color: var(--color-error);
+}
+
+.notification-error .notification-icon {
+  background: rgba(166, 78, 78, 0.12);
+}
+
+.notification-warning {
+  background: var(--color-warning-light);
+  color: var(--color-warning);
+}
+
+.notification-warning .notification-icon {
+  background: rgba(154, 115, 59, 0.12);
+}
+
+.notification-info {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.notification-info .notification-icon {
+  background: rgba(143, 93, 98, 0.12);
+}
+
+@keyframes notification-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   LOADING
+   ============================================================ */
+.loading-spinner {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spinner 650ms linear infinite;
+}
+
+@keyframes spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   RESERVATION / CONTACT SUMMARY
+   ============================================================ */
+.reservation-success {
+  animation: success-in 350ms ease both;
+}
+
+@keyframes success-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reservation-summary {
+  overflow: hidden;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 28px;
+  background: var(--color-success-light);
+  border-bottom: 1px solid rgba(84, 122, 98, 0.12);
+}
+
+.summary-check {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 48px;
+  border-radius: 50%;
+  background: var(--color-success);
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.summary-header h3 {
+  margin: 0 0 3px;
+  color: var(--color-success);
+}
+
+.summary-header p {
+  margin: 0;
+  color: var(--color-success);
+  font-size: 0.9rem;
+}
+
+.summary-content {
+  padding: 25px 28px;
+}
+
+.summary-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.summary-row:first-child {
+  padding-top: 0;
+}
+
+.summary-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.summary-row span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.summary-row strong {
+  max-width: 60%;
+  color: var(--text);
+  font-size: 0.95rem;
+  text-align: right;
+}
+
+.summary-notice {
+  margin: 0 28px 28px;
+  padding: 18px;
+  background: var(--bg-alt);
+  border-radius: var(--radius-sm);
+}
+
+.summary-notice strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text);
+}
+
+.summary-notice p {
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+/* ============================================================
+   WHATSAPP BUTTON
+   ============================================================ */
+.whatsapp-button {
+  width: 100%;
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  margin-top: 20px;
+  background: #4f8060;
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(79, 128, 96, 0.18);
+  transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.whatsapp-button:hover {
+  background: #3f694d;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(79, 128, 96, 0.25);
+}
+
+/* ============================================================
+   SUCCESS RESET BUTTON
+   ============================================================ */
+.reservation-success .secondary-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  font-weight: 600;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.reservation-success .secondary-button:hover {
+  background: var(--primary-light);
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   MOBILE MENU PREPARATION
+   ============================================================ */
+.mobile-menu-button {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--text);
+}
+
+/* ============================================================
+   FORM FIELD TRANSITIONS
+   ============================================================ */
+.form-group {
+  animation: form-item-in 350ms ease both;
+}
+
+.form-group:nth-child(2) {
+  animation-delay: 30ms;
+}
+
+.form-group:nth-child(3) {
+  animation-delay: 60ms;
+}
+
+.form-group:nth-child(4) {
+  animation-delay: 90ms;
+}
+
+@keyframes form-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   FOOTER DEVREAL 2026
+   ============================================================ */
+.devreal-footer {
+  width: 100%;
+  margin-top: 80px;
+  padding: 64px 24px 32px;
+  background: var(--footer-bg);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.footer-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1.5fr;
+  gap: 36px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: left;
+}
+
+.devreal-footer #logo-footer {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+  text-align: left;
+  color: var(--primary-light);
+  margin-bottom: 6px;
+}
+
+.devreal-footer .logo-footer-ss {
+  font-size: 1.05rem;
+  text-align: left;
+  color: var(--secondary);
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+.footer-desc,
+.footer-subtext {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 16px;
+  line-height: 1.55;
+}
+
+.footer-heading {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.75);
+  transition: color var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--secondary);
+}
+
+.footer-newsletter-col {
+  background: rgba(255, 255, 255, 0.04);
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-newsletter-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.footer-newsletter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.footer-input {
+  flex: 1 1 200px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.footer-input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.footer-submit-btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.footer-submit-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.footer-hint {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 18px;
+}
+
+.footer-socials-label {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 10px;
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  transition: background var(--transition), transform var(--transition);
+}
+
+.footer-social-link:hover {
+  background: var(--primary);
+  transform: translateY(-2px);
+}
+
+.footer-social-link .icon-nav {
+  width: 18px;
+  height: 18px;
+  fill: #ffffff;
+}
+
+.footer-statement {
+  padding: 32px 0;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-statement h3 {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--secondary);
+  margin-bottom: 8px;
+}
+
+.footer-statement p {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.devreal-footer .footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.devreal-footer .footer-lk {
+  padding-top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-sep {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.devreal-footer #copyright {
+  position: static;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 960px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
