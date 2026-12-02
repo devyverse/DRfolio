@@ -220,7 +220,18 @@
         </article>
       </div>
     </section>
-
+    <!-- REUNION ISLAND 3D-->
+    <div id="reunion-3d-canvas" class="reunion-3d-box" aria-hidden="true"></div>
+    <style>
+      .reunion-3d-box {
+        width: 100%;
+        height: 340px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(41, 197, 197, 0.22);
+        background: rgba(15, 22, 34, 0.55);
+      }
+  </style>
     <!-- METHODE SECTION -->
     <section id="methode" class="section">
       <div class="section-head">
@@ -273,7 +284,9 @@
             <div class="contact-item">
               <span class="contact-label">Réseaux professionnels</span>
               <div class="social-pills">
-                <a href="https://www.linkedin.com/in/devyreale-dev" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://www.linkedin.com/company/devreal-official/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://www.instagram.com/devreal.pro/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.facebook.com/profile.php?id=61596780105986" target="_blank" rel="noopener noreferrer">Facebook</a>
                 <a href="https://github.com/devyverse" target="_blank" rel="noopener noreferrer">GitHub</a>
               </div>
             </div>
@@ -318,6 +331,45 @@
 
   <div id="footer-container"></div>
 
+  <!-- MODALE LÉGALE À MINI-ONGLETS -->
+  <div id="legal-modal" class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" hidden>
+    <div class="legal-modal-backdrop" data-close-legal></div>
+
+    <div class="legal-modal-box">
+      <div class="legal-modal-header">
+        <h2 id="legal-modal-title">Informations légales — DEVREAL</h2>
+        <button type="button" class="legal-modal-close" id="legal-close-btn" aria-label="Fermer la fenêtre">✕</button>
+      </div>
+
+      <div class="legal-tabs" role="tablist" aria-label="Sections légales">
+        <button type="button" class="legal-tab is-active" role="tab" aria-selected="true" data-tab="mentions">
+          Mentions légales
+        </button>
+        <button type="button" class="legal-tab" role="tab" aria-selected="false" data-tab="rgpd">
+          RGPD
+        </button>
+        <button type="button" class="legal-tab" role="tab" aria-selected="false" data-tab="cookies">
+          Cookies
+        </button>
+      </div>
+
+      <div class="legal-modal-body">
+        <section class="legal-panel is-active" data-panel="mentions"></section>
+        <section class="legal-panel" data-panel="rgpd" hidden></section>
+        <section class="legal-panel" data-panel="cookies" hidden></section>
+      </div>
+    </div>
+  </div>
+
   <script src="/src/app.js" type="module"></script>
 </body>
+<script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+</script>
+
 </html>

@@ -2,50 +2,27 @@ export function renderHeader(container) {
   if (!container) return;
 
   container.innerHTML = `
-    <div class="logo">
-      <a href="#hero">DEVREAL</a>
+    <div class="navbar-inner">
+      <a href="#hero" class="logo" aria-label="Accueil DEVREAL">
+        <span class="logo-mark">D</span>
+        <span class="logo-text">DEVREAL</span>
+      </a>
+
+      <button class="mobile-menu-button" id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#hero">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Réalisations</a></li>
+          <li><a href="#methode">Méthode</a></li>
+          <li><a href="#contact" class="nav-cta">Je me lance !</a></li>
+        </ul>
+      </nav>
     </div>
-
-    <nav aria-label="Navigation principale">
-      <ul>
-        <li>
-          <a href="#hero" aria-label="Accueil">
-            <svg class="icon-nav" aria-hidden="true">
-              <use href="#icon-home"></use>
-            </svg>
-          </a>
-        </li>
-        <li>
-          <a href="#mindset" aria-label="Mindset">
-            <svg class="icon-nav" aria-hidden="true">
-              <use href="#icon-lightbulb"></use>
-            </svg>
-          </a>
-        </li>
-        <li>
-          <a href="#projects" aria-label="Projets">
-            <svg class="icon-nav" aria-hidden="true">
-              <use href="#icon-suitcase"></use>
-            </svg>
-          </a>
-        </li>
-        <li>
-          <a href="#story" aria-label="Mon histoire">
-            <svg class="icon-nav" aria-hidden="true">
-              <use href="#icon-book"></use>
-            </svg>
-          </a>
-        </li>
-        <li>
-          <a href="#contact" aria-label="Contact">
-            <svg class="icon-nav" aria-hidden="true">
-              <use href="#icon-envelope"></use>
-            </svg>
-          </a>
-        </li>
-      </ul>
-    </nav>
-
-    <a href="#contact" class="btn-cta">Je me lance !</a>
   `;
 }

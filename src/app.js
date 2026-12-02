@@ -1,12 +1,24 @@
 import { renderHeader } from "./components/header.js";
 import { renderFooter } from "./components/footer.js";
+import { renderMentionsPanel } from "./components/mentions.js";
+import { renderRgpdPanel } from "./components/rgpd.js";
+import { renderCookiesPanel } from "./components/cookies.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Rendu des composants Header et Footer
   renderHeader(document.getElementById("header-container"));
   renderFooter(document.getElementById("footer-container"));
 
-  // 2. Gestion du menu mobile
+  // 2. Injection des 3 onglets légaux dans la modale
+  const mentionsPanel = document.querySelector('[data-panel="mentions"]');
+  const rgpdPanel = document.querySelector('[data-panel="rgpd"]');
+  const cookiesPanel = document.querySelector('[data-panel="cookies"]');
+
+  if (mentionsPanel) mentionsPanel.innerHTML = renderMentionsPanel();
+  if (rgpdPanel) rgpdPanel.innerHTML = renderRgpdPanel();
+  if (cookiesPanel) cookiesPanel.innerHTML = renderCookiesPanel();
+
+  // 3. Gestion du menu mobile
   const menuBtn = document.getElementById("mobile-menu-btn");
   const navMenu = document.getElementById("nav-menu");
 
@@ -24,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. Pré-sélection automatique du service lorsqu'on clique sur une carte ou un lien
+  // 4. Pré-sélection automatique du service lorsqu'on clique sur une carte ou un lien
   const serviceSelect = document.getElementById("service");
   document.querySelectorAll("[data-service]").forEach((trigger) => {
     trigger.addEventListener("click", () => {
@@ -40,10 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 4. Gestion du formulaire de contact principal
-  const form = document.getElementById("project-form");
-  const notificationContainer = document.getElementById("notification-container");
-
+  // 5. Utilitaire de notification
   const showNotification = (container, message, type = "success") => {
     if (!container) return;
     container.innerHTML = `
@@ -52,6 +61,10 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `;
   };
+
+  // 6. Gestion du formulaire de contact principal
+  const form = document.getElementById("project-form");
+  const notificationContainer = document.getElementById("notification-container");
 
   if (form) {
     form.addEventListener("submit", (event) => {
@@ -90,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 5. Gestion du formulaire newsletter dans le footer (sans alert())
+  // 7. Gestion du formulaire newsletter dans le footer
   const newsletterForm = document.getElementById("newsletter-form");
   const newsletterFeedback = document.getElementById("newsletter-feedback");
 
@@ -113,4 +126,75 @@ document.addEventListener("DOMContentLoaded", () => {
       newsletterForm.reset();
     });
   }
+
+  // 8. Gestion de la modale légale à mini-onglets
+  const legalModal = document.getElementById("legal-modal");
+  const legalCloseBtn = document.getElementById("legal-close-btn");
+  const legalTabs = Array.from(document.querySelectorAll(".legal-tab"));
+  const legalPanels = Array.from(document.querySelectorAll(".legal-panel"));
+
+  const setLegalTab = (tabName) => {
+    legalTabs.forEach((tab) => {
+      const isActive = tab.dataset.tab === tabName;
+      tab.classList.toggle("is-active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+    });
+
+    legalPanels.forEach((panel) => {
+      const isActive = panel.dataset.panel === tabName;
+      panel.classList.toggle("is-active", isActive);
+      panel.hidden = !isActive;
+    });
+  };
+
+  const openLegalModal = (tabName = "mentions") => {
+    if (!legalModal) return;
+    setLegalTab(tabName);
+    legalModal.hidden = false;
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeLegalModal = () => {
+    if (!legalModal) return;
+    legalModal.hidden = true;
+    document.body.style.overflow = "";
+  };
+
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-open-legal]");
+    if (trigger) {
+      event.preventDefault();
+      event.stopPropagation();
+      openLegalModal(trigger.dataset.openLegal || "mentions");
+      return;
+    }
+
+    if (event.target.closest("[data-close-legal]")) {
+      closeLegalModal();
+    }
+  });
+
+  legalTabs.forEach((tab) => {
+    tab.addEventListener("click", () => setLegalTab(tab.dataset.tab));
+  });
+
+  if (legalCloseBtn) {
+    legalCloseBtn.addEventListener("click", closeLegalModal);
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && legalModal && !legalModal.hidden) {
+      closeLegalModal();
+    }
+  });
 });
+
+/*REUNION ISLAND 3D */
+
+import { initReunionScene } from "./components/reunionisland/reunion-3d.js";
+
+// Dans DOMContentLoaded :
+const reunionContainer = document.getElementById("reunion-3d-canvas");
+if (reunionContainer) {
+  initReunionScene(reunionContainer);
+}

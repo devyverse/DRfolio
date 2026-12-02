@@ -14,7 +14,7 @@ export function renderFooter(container) {
               <span class="logo-mark">D</span>
               <span class="logo-text">DEVREAL</span>
             </a>
-            <p class="logo-footer-ss">Web, Automatisation &amp; Outils sur mesure</p>
+            <p class="logo-footer-ss">Développement · Systèmes · Automatisation</p>
             <p class="footer-desc">
               Conception de sites web performants et d'outils d'automatisation fiables pour les TPE, indépendants et équipes.
             </p>
@@ -34,8 +34,9 @@ export function renderFooter(container) {
             </p>
             <ul class="footer-links">
               <li><a href="mailto:devreal.pro@gmail.com">✉️ devreal.pro@gmail.com</a></li>
-              <li><a href="https://www.linkedin.com/in/devyreale-dev" target="_blank" rel="noopener noreferrer">💼 LinkedIn (@devyreale-dev)</a></li>
-              <li><a href="https://github.com/devyverse" target="_blank" rel="noopener noreferrer">💻 GitHub (@devyverse)</a></li>
+              <li><a href="https://www.linkedin.com/company/devreal-official/" target="_blank" rel="noopener noreferrer">💼 LinkedIn (DEVREAL)</a></li>
+              <li><a href="https://www.instagram.com/devreal.pro/" target="_blank" rel="noopener noreferrer">📸 Instagram (@devreal.pro)</a></li>
+              <li><a href="https://www.facebook.com/profile.php?id=61596780105986" target="_blank" rel="noopener noreferrer">🌐 Facebook DEVREAL</a></li>
               <li><a href="#contact">📩 Formulaire de contact</a></li>
             </ul>
           </div>
@@ -77,14 +78,17 @@ export function renderFooter(container) {
             <div class="footer-socials-wrap">
               <div class="footer-socials-label">Réseaux</div>
               <div class="footer-socials">
-                <a href="https://www.linkedin.com/in/devyreale-dev" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="footer-social-link">
+                <a href="https://www.linkedin.com/company/devreal-official/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="footer-social-link">
                   in
+                </a>
+                <a href="https://www.instagram.com/devreal.pro/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="footer-social-link">
+                  IG
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61596780105986" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="footer-social-link">
+                  FB
                 </a>
                 <a href="https://github.com/devyverse" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="footer-social-link">
                   GH
-                </a>
-                <a href="https://instagram.com/devpro.official" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="footer-social-link">
-                  IG
                 </a>
               </div>
             </div>
@@ -100,11 +104,11 @@ export function renderFooter(container) {
 
         <div class="footer-bottom">
           <div class="footer-lk">
-            <a class="footer-lk-legale" href="#contact">Mentions légales</a>
+            <a class="footer-lk-legale" href="#mentions-legales" data-open-legal="mentions">Mentions légales</a>
             <span class="footer-sep">•</span>
-            <a class="footer-lk-legale" href="#contact">Politique de confidentialité</a>
+            <a class="footer-lk-legale" href="#rgpd" data-open-legal="rgpd">RGPD</a>
             <span class="footer-sep">•</span>
-            <a class="footer-lk-legale" href="#contact">RGPD</a>
+            <a class="footer-lk-legale" href="#cookies" data-open-legal="cookies">Cookies</a>
           </div>
 
           <span id="copyright">&copy; DEVREAL ${currentYear} - All rights reserved</span>

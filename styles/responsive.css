@@ -80,3 +80,96 @@
     display: none;
   }
 }
+
+/* =========================================
+   RESPONSIVE — MODALE LÉGALE & MINI-ONGLETS
+   ========================================= */
+
+/* Tablettes et petits écrans */
+@media (max-width: 768px) {
+  .legal-modal {
+    padding: 14px;
+  }
+
+  .legal-modal-box {
+    max-width: 100%;
+    max-height: 88vh;
+    border-radius: 14px;
+  }
+
+  .legal-modal-header {
+    padding: 15px 18px;
+  }
+
+  .legal-modal-header h2 {
+    font-size: 1rem;
+  }
+
+  .legal-tabs {
+    padding: 10px 18px;
+    gap: 6px;
+  }
+
+  .legal-tab {
+    padding: 7px 12px;
+    font-size: 0.82rem;
+  }
+
+  .legal-modal-body {
+    padding: 18px;
+  }
+
+  .legal-block {
+    padding: 12px 14px;
+  }
+}
+
+/* Mobiles compacts */
+@media (max-width: 480px) {
+  .legal-modal {
+    padding: 10px;
+  }
+
+  .legal-modal-box {
+    max-height: 92vh;
+    border-radius: 12px;
+  }
+
+  .legal-modal-header {
+    padding: 14px 14px;
+  }
+
+  .legal-tabs {
+    padding: 10px 14px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .legal-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .legal-tab {
+    flex: 0 0 auto;
+    padding: 7px 11px;
+    font-size: 0.8rem;
+  }
+
+  .legal-modal-body {
+    padding: 14px;
+  }
+
+  .legal-panel {
+    gap: 10px;
+  }
+
+  .legal-block h3 {
+    font-size: 0.92rem;
+  }
+
+  .legal-block p {
+    font-size: 0.86rem;
+  }
+}

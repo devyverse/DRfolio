@@ -8,7 +8,7 @@
    VARIABLES & PALETTE — DEVREAL 2026 (Dark & Turquoise)
    ============================================================ */
 :root {
-  /* Couleurs d'accent (alignées avec le logo LinkedIn) */
+  /* Couleurs d'accent */
   --primary: #29c5c5;
   --primary-dark: #1fa3a3;
   --primary-light: rgba(41, 197, 197, 0.12);
@@ -82,83 +82,6 @@ main.page {
   margin: 0 auto;
   padding: 48px 24px 100px;
   flex-grow: 1;
-}
-
-/* ============================================================
-   HEADER & NAVIGATION
-   ============================================================ */
-header.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: rgba(11, 14, 17, 0.88);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(14px);
-}
-
-.navbar-inner {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 16px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: relative;
-}
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 1.35rem;
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-
-.logo-mark {
-  width: 34px;
-  height: 34px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid var(--primary);
-  border-radius: 9px;
-  color: var(--primary);
-  font-size: 1.1rem;
-  background: #000000;
-}
-
-.nav-menu ul {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-
-.nav-menu a {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--muted);
-  transition: color var(--transition);
-}
-
-.nav-menu a:hover {
-  color: var(--text);
-}
-
-.nav-menu a.nav-cta {
-  padding: 9px 18px;
-  border-radius: 999px;
-  background: var(--primary-light);
-  border: 1px solid var(--primary-border);
-  color: var(--primary);
-  font-weight: 600;
-}
-
-.nav-menu a.nav-cta:hover {
-  background: var(--primary);
-  color: #061012;
 }
 
 /* ============================================================
