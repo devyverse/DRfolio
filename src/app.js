@@ -3,11 +3,13 @@ import { renderFooter } from "./components/footer.js";
 import { renderMentionsPanel } from "./components/mentions.js";
 import { renderRgpdPanel } from "./components/rgpd.js";
 import { renderCookiesPanel } from "./components/cookies.js";
+import {renderContact } from "./components/contact.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Rendu des composants Header et Footer
   renderHeader(document.getElementById("header-container"));
   renderFooter(document.getElementById("footer-container"));
+  renderContact(document.getElementById("contact-container"));
 
   // 2. Injection des 3 onglets légaux dans la modale
   const mentionsPanel = document.querySelector('[data-panel="mentions"]');

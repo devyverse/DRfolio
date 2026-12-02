@@ -3,7 +3,6 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 function samplePalette(h, beach, coast, midSlope, ridgeCyan, peakBright, outColor) {
   if (h < 0.08) {
-    // Fine bande de plage / haut-fond au pied de la côte
     outColor.lerpColors(beach, coast, h / 0.08);
   } else if (h < 0.28) {
     outColor.lerpColors(coast, midSlope, (h - 0.08) / 0.2);
@@ -206,6 +205,96 @@ function createBeachBand(texture, width, height, yPos, options = {}) {
   return { mesh, geom, mat };
 }
 
+function hexToCss(hex) {
+  return `#${Number(hex).toString(16).padStart(6, "0")}`;
+}
+
+function mountLegend(container, options = {}) {
+  if (options.showLegend === false) return null;
+
+  const items = options.legendItems ?? [
+    { label: "Sommets / Crêtes", color: hexToCss(0x7cf7f7) },
+    { label: "Relief & Cirques", color: hexToCss(0x29c5c5) },
+    { label: "Plage / Lagon", color: hexToCss(options.beachColor ?? 0xb8ecec) },
+    { label: "Contour côtier", color: hexToCss(options.contourColor ?? 0x29c5c5) },
+    { label: "Mer", color: hexToCss(options.seaColor ?? 0x071b29) },
+  ];
+
+  const legendEl = document.createElement("aside");
+  legendEl.className = "reunion-legend";
+  legendEl.setAttribute("aria-label", "Légende de la carte");
+
+  Object.assign(legendEl.style, {
+    position: "absolute",
+    bottom: "12px",
+    left: "12px",
+    zIndex: "10",
+    pointerEvents: "none",
+    padding: "10px 12px",
+    borderRadius: "10px",
+    background: "rgba(6, 18, 28, 0.76)",
+    border: "1px solid rgba(124, 247, 247, 0.22)",
+    backdropFilter: "blur(6px)",
+    color: "#e2f8fa",
+    fontFamily: "system-ui, -apple-system, sans-serif",
+    fontSize: "12px",
+    lineHeight: "1.4",
+    boxShadow: "0 8px 24px rgba(0, 0, 0, 0.35)",
+  });
+
+  const titleEl = document.createElement("div");
+  titleEl.textContent = options.legendTitle ?? "La Réunion — Relief";
+  Object.assign(titleEl.style, {
+    fontWeight: "600",
+    fontSize: "12px",
+    letterSpacing: "0.03em",
+    marginBottom: "6px",
+    color: "#7cf7f7",
+  });
+  legendEl.appendChild(titleEl);
+
+  const listEl = document.createElement("ul");
+  Object.assign(listEl.style, {
+    listStyle: "none",
+    margin: "0",
+    padding: "0",
+    display: "flex",
+    flexDirection: "column",
+    gap: "4px",
+  });
+
+  items.forEach((item) => {
+    const li = document.createElement("li");
+    Object.assign(li.style, {
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+    });
+
+    const swatch = document.createElement("span");
+    Object.assign(swatch.style, {
+      width: "11px",
+      height: "11px",
+      borderRadius: "3px",
+      backgroundColor: item.color,
+      border: "1px solid rgba(255, 255, 255, 0.25)",
+      flexShrink: "0",
+    });
+
+    const text = document.createElement("span");
+    text.textContent = item.label;
+
+    li.appendChild(swatch);
+    li.appendChild(text);
+    listEl.appendChild(li);
+  });
+
+  legendEl.appendChild(listEl);
+  container.appendChild(legendEl);
+
+  return legendEl;
+}
+
 function disposeObjectGeometries(obj) {
   if (!obj) return;
   obj.traverse((child) => {
@@ -230,6 +319,11 @@ export function initReunionScene(container, options = {}) {
   const width = Math.max(container.clientWidth || 0, 320);
   const height = Math.max(container.clientHeight || 0, 280);
 
+  const prevPosition = window.getComputedStyle(container).position;
+  if (prevPosition === "static") {
+    container.style.position = "relative";
+  }
+
   const scene = new THREE.Scene();
 
   const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
@@ -246,6 +340,7 @@ export function initReunionScene(container, options = {}) {
 
   container.innerHTML = "";
   container.appendChild(renderer.domElement);
+  const legendEl = mountLegend(container, options);
 
   const ambientLight = new THREE.AmbientLight(0xbbe6f5, 0.45);
   scene.add(ambientLight);
@@ -297,7 +392,6 @@ export function initReunionScene(container, options = {}) {
       islandGroup.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(loadedRoot);
 
-      // Niveau d'eau ajusté pour affleurer au pied de l'île et faire ressortir la plage
       const seaY = box.min.y + (options.seaLevelOffset ?? 0.035);
       seaItem = createSeaRelief(
         options.seaWidth ?? 9.5,
@@ -381,6 +475,10 @@ export function initReunionScene(container, options = {}) {
     if (rafId) window.cancelAnimationFrame(rafId);
     window.removeEventListener("resize", onResize);
     container.removeEventListener("pointermove", onPointerMove);
+
+    if (legendEl && legendEl.parentNode) {
+      legendEl.parentNode.removeChild(legendEl);
+    }
 
     disposeObjectGeometries(glbRoot);
     if (contourItem) {
